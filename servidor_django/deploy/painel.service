@@ -1,0 +1,16 @@
+[Unit]
+Description=Painel de Manutencao Unimed (Django)
+After=network.target
+
+[Service]
+User=painel
+WorkingDirectory=/opt/painel/servidor_django
+Environment=ENV_FILE=/opt/painel/.env
+Environment=DADOS_DIR=/opt/painel/dados
+Environment=ADMIN_IPS=127.0.0.1
+Environment=DJANGO_SECRET_KEY=troque-por-um-texto-longo-e-aleatorio
+ExecStart=/opt/painel/venv/bin/gunicorn painel.wsgi:application --bind 127.0.0.1:8000 --workers 3 --threads 4 --timeout 300
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

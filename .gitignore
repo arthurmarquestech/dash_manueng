@@ -1,0 +1,15 @@
+# Segredos e dados locais
+.env
+dados/
+output/
+
+# Relatorios gerados (contem numeros internos da Unimed)
+relatorio/*.html
+relatorio/ultima-resposta.json
+
+# Python e ambientes
+__pycache__/
+*.pyc
+.venv/
+servidor_django/.venv/
+servidor_django/runtime/
