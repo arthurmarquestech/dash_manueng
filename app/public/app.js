@@ -275,7 +275,7 @@
     usarDemo: store.get("usarDemo", null),
     filtros: (function () {
       const f = store.get("filtros", {});
-      const ok = ["", "ENGENHARIA", "SERVICOS", "PREDIAL"];
+      const ok = ["", "ENGENHARIA", "SERVICOS", "PREDIAL", "MANUTENCAO"];
       return {
         periodo: f.periodo || "AnoCorrente",
         empresa: ok.indexOf(f.empresa) >= 0 ? f.empresa : "",
@@ -389,7 +389,8 @@
     ["", "Todas"],
     ["ENGENHARIA", "Engenharia Clínica"],
     ["SERVICOS", "Serviços Próprios"],
-    ["PREDIAL", "Manutenção Predial"]
+    ["PREDIAL", "Manutenção Predial"],
+    ["MANUTENCAO", "Serviços Próprios + Manutenção Predial"]
   ];
   function empresaChave(r) {
     const c = state.campos;
@@ -398,6 +399,13 @@
     if (t.indexOf("servicos") >= 0) return "SERVICOS";
     if (t.indexOf("predial") >= 0) return "PREDIAL";
     return "";
+  }
+  /* MANUTENCAO agrupa as duas bases de manutenção (Serviços Próprios + Predial). */
+  function empresaBate(r, filtro) {
+    if (!filtro) return true;
+    const chave = empresaChave(r);
+    if (filtro === "MANUTENCAO") return chave === "SERVICOS" || chave === "PREDIAL";
+    return chave === filtro;
   }
   /* Oficinas escritas de formas diferentes (ELETRICA/ELÉTRICA, AR CONDICIONADO/ARCONDICIONADO) viram uma só. */
   const chaveOf = (v) => norm(v).replace(/[^a-z0-9]/g, "");
@@ -418,7 +426,7 @@
     const c = state.campos;
     if (!c.oficina || !state.linhas.length) return [];
     const emp = state.filtros.empresa;
-    const base = emp && c.empresa ? state.linhas.filter((r) => empresaChave(r) === emp) : state.linhas;
+    const base = emp && c.empresa ? state.linhas.filter((r) => empresaBate(r, emp)) : state.linhas;
     const canon = mapaOficinas(state.linhas), cont = new Map();
     base.forEach((r) => { const v = texto(r[c.oficina]); if (v) inc(cont, canon.get(chaveOf(v)) || v); });
     return Array.from(cont.entries()).sort((a, b) => b[1] - a[1]).map((e) => e[0]);
@@ -432,7 +440,7 @@
     const fEmp = c.empresa ? state.filtros.empresa : "";
     const fOf = c.oficina && state.filtros.oficina ? chaveOf(state.filtros.oficina) : "";
     const ativas = state.linhas.filter((r) => {
-      if (fEmp && empresaChave(r) !== fEmp) return false;
+      if (fEmp && !empresaBate(r, fEmp)) return false;
       if (fOf && chaveOf(texto(r[c.oficina])) !== fOf) return false;
       const s = c.situacao ? classeSituacao(r[c.situacao]) : "Fechadas";
       if (s === "Canceladas") return false;
