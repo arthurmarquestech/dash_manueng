@@ -1,0 +1,3 @@
+Salve o logo oficial da Unimed Maceio nesta pasta com o nome logo.png
+(fundo transparente, versao branca ou colorida legivel sobre verde escuro, altura ideal de 80 px ou mais).
+O painel passa a usar o logo automaticamente. Sem o arquivo, aparece o nome em texto.

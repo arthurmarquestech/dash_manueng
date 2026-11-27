@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unimed Maceió | Painel de Manutenção</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-interno">
+      <div class="marca">
+        <img id="logo" src="/assets/logo.png" alt="Unimed Maceió" hidden>
+        <div id="wordmark" class="wordmark"><span class="w1">unimed</span><span class="w2">Maceió</span></div>
+      </div>
+      <div class="titulo">
+        <strong>Painel de Manutenção</strong>
+        <span>Indicadores executivos de ordens de serviço</span>
+      </div>
+      <div class="topo-acoes">
+        <span id="status" class="selo"></span>
+        <button class="btn-topo" data-acao="exportarRelatorio" type="button">Baixar relatório (HTML)</button>
+        <button class="btn-topo" data-acao="imprimir" type="button">Imprimir / PDF</button>
+      </div>
+    </div>
+    <nav class="abas" id="abas">
+      <button type="button" data-acao="aba" data-aba="executiva" class="ativa">Visão executiva</button>
+      <button type="button" data-acao="aba" data-aba="consulta">Consulta</button>
+      <button type="button" data-acao="aba" data-aba="parametros">Parâmetros</button>
+    </nav>
+  </header>
+  <main id="view" class="conteudo"></main>
+  <footer class="rodape">Unimed Maceió · Painel de Manutenção · Fonte: API de indicadores GlobalThings</footer>
+  <div id="toast" class="toast" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>
