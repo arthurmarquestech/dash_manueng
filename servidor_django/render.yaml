@@ -1,0 +1,47 @@
+# Blueprint do Render. Crie o servico a partir deste arquivo ou configure manualmente.
+services:
+  - type: web
+    name: dash-manu
+    runtime: python
+    rootDir: servidor_django
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn painel.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 300
+    healthCheckPath: /login
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: ADMIN_IPS
+        value: ""
+      - key: PANEL_USER
+        sync: false
+      - key: PANEL_PASSWORD
+        sync: false
+      - key: GT_BASE_URL
+        sync: false
+      - key: GT_API_KEY
+        sync: false
+      - key: GT_EMPRESA_ID
+        value: "0"
+      - key: GT_OFICINA_ID
+        value: ""
+      - key: API_PBI_REL_OS_ANALITICO
+        sync: false
+      - key: API_PBI_REL_EQUIPAMENTOS
+        sync: false
+      - key: API_PBI_REL_CRONO_MANU
+        sync: false
+      - key: API_PBI_TIP_MANU
+        sync: false
+      - key: API_PBI_REL_TMEF
+        sync: false
+      - key: API_PBI_REL_TPM
+        sync: false
+      - key: API_PBI_REL_DISP_EQUIPAMENTO
+        sync: false
+      - key: API_PBI_MONITOR_REACAO
+        sync: false
+      - key: API_PBI_MONITOR_ATENDIMENTO
+        sync: false
