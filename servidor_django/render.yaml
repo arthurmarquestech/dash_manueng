@@ -5,7 +5,7 @@ services:
     runtime: python
     rootDir: servidor_django
     plan: free
-    buildCommand: pip install -r requirements.txt
+    buildCommand: bash build.sh
     startCommand: gunicorn painel.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 300
     healthCheckPath: /login
     envVars:

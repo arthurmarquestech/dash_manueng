@@ -29,6 +29,8 @@ ADMIN_IPS = [i.strip() for i in os.environ.get("ADMIN_IPS", "127.0.0.1,::1").spl
 # Login publico (Render). Se vazio, o painel fica aberto (modo rede local).
 PANEL_USER = os.environ.get("PANEL_USER", "")
 PANEL_PASSWORD = os.environ.get("PANEL_PASSWORD", "")
+# Opcional: caminho absoluto da pasta com index.html (app/public).
+PANEL_PUBLIC = os.environ.get("PANEL_PUBLIC", "")
 
 LOGGING = {
     "version": 1,
