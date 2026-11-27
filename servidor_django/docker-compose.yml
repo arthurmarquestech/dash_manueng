@@ -1,6 +1,8 @@
 services:
   painel:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile.localstack
     restart: unless-stopped
     environment:
       ENV_FILE: /config/.env
